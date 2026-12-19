@@ -219,8 +219,8 @@ export function useEffects(reduced: boolean) {
           layer.height = height;
           const ratio = Math.min(
             devicePixelRatio,
-            1.35,
-            Math.sqrt(1050000 / (width * height)),
+            1.15,
+            Math.sqrt(560000 / (width * height)),
           );
           canvas.width = Math.ceil(width * ratio);
           canvas.height = Math.ceil(height * ratio);
@@ -230,9 +230,8 @@ export function useEffects(reduced: boolean) {
       dirty = false;
     };
     function draw(ms: number) {
-      const changed = dirty;
       if (dirty) update();
-      if (changed || ms - last >= 1000 / 30) {
+      if (ms - last >= 32) {
         last = ms;
         for (const {
           context: c,

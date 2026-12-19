@@ -76,6 +76,20 @@ export default function Page() {
   const [reduced, setReduced] = useState(false);
   const { track, advance } = useMarquee(filter, clips.length, paused, reduced);
   useEffects(reduced);
+  const [loadMic, setLoadMic] = useState(false);
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setLoadMic(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "500px" },
+    );
+    observer.observe(document.getElementById("voice-lab")!);
+    return () => observer.disconnect();
+  }, []);
   function toggleEffects() {
     setReduced(!reduced);
     setPaused(!reduced);
@@ -242,7 +256,7 @@ export default function Page() {
                 ))}
               </svg>
               <img
-                src="/portrait.png"
+                src="/portrait.webp"
                 fetchPriority="high"
                 alt="@onlypd__ Instagram profile picture"
               />
@@ -288,7 +302,14 @@ export default function Page() {
         <canvas className="fx" aria-hidden="true" />
         <div className="wrap block showcase">
           <div className="guide" aria-hidden="true">
-            <img className="pose" src="/point.png" alt="" />
+            <img
+              loading="lazy"
+              decoding="async"
+              className="pose"
+              style={{ aspectRatio: "1145/1374" }}
+              src="/point.webp"
+              alt=""
+            />
           </div>
           <div className="gallery">
             <div className="heading">
@@ -354,6 +375,8 @@ export default function Page() {
                       <div>
                         <img
                           draggable={false}
+                          loading="lazy"
+                          decoding="async"
                           src={"/" + code + ".jpg"}
                           alt=""
                         />
@@ -392,7 +415,14 @@ export default function Page() {
                 />
               ))}
             </div>
-            <img className="pose" src="/voice.png" alt="" />
+            <img
+              loading="lazy"
+              decoding="async"
+              className="pose"
+              style={{ aspectRatio: "1024/1536" }}
+              src="/voice.webp"
+              alt=""
+            />
             <span>♫</span>
             <span>♪</span>
           </div>
@@ -402,7 +432,7 @@ export default function Page() {
                 Voice lab<span>.</span>
               </h3>
               <div className="studio">
-                <Mic reduced={reduced} />
+                {loadMic && <Mic reduced={reduced} />}
               </div>
             </div>
             <p>Pick a performance to hear the voice behind it.</p>
@@ -421,7 +451,14 @@ export default function Page() {
         <div className="wrap block split">
           <div className="lounge" aria-hidden="true">
             <div className="sun" />
-            <img className="pose" src="/sofa.png" alt="" />
+            <img
+              loading="lazy"
+              decoding="async"
+              className="pose"
+              style={{ aspectRatio: "1618/972" }}
+              src="/sofa.webp"
+              alt=""
+            />
           </div>
           <div className="bio">
             <h3>
@@ -451,7 +488,14 @@ export default function Page() {
               </button>
             </div>
             <div className="phone" aria-hidden="true">
-              <img className="pose" src="/call.png" alt="" />
+              <img
+                loading="lazy"
+                decoding="async"
+                className="pose"
+                style={{ aspectRatio: "1254/1254" }}
+                src="/call.webp"
+                alt=""
+              />
               <div className="bubble">Hello!</div>
             </div>
           </div>
