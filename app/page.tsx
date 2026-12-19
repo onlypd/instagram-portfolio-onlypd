@@ -76,20 +76,7 @@ export default function Page() {
   const [reduced, setReduced] = useState(false);
   const { track, advance } = useMarquee(filter, clips.length, paused, reduced);
   useEffects(reduced);
-  useEffect(() => {
-    const media = matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => {
-      const stored = sessionStorage.getItem("onlypd-motion");
-      const off = stored ? stored === "off" : media.matches;
-      setReduced(off);
-      setPaused(off);
-    };
-    sync();
-    media.addEventListener("change", sync);
-    return () => media.removeEventListener("change", sync);
-  }, []);
   function toggleEffects() {
-    sessionStorage.setItem("onlypd-motion", reduced ? "on" : "off");
     setReduced(!reduced);
     setPaused(!reduced);
   }
